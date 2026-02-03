@@ -1,3 +1,6 @@
+from bidict import bidict
+from string import Template
+
 from .models import Operator, Parenthesis
 
 OPERATORS_LIST: list[Operator] = [
@@ -14,6 +17,14 @@ PARENTHESIS_LIST: list[Parenthesis] = [
     Parenthesis(value=")", precedence=1, left=False, right=True),
 ]
 PARENTHESIS_DICT: dict[str, Parenthesis] = { ph.value: ph for ph in PARENTHESIS_LIST }
+
+LATEX_OPERATOR_TEMPLATES: dict[str, Template] = {
+    "/": Template(r"\frac{$x}{$y}"),
+    "^": Template(r"{$x}^{$y}"),
+    "+": Template(r"$x + $y"),
+    "-": Template(r"$x - $y"),
+    "*": Template(r"$x \cdot $y"),
+}
 
 if "__main__" == __name__:
     pass

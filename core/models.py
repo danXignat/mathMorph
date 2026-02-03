@@ -5,6 +5,7 @@ class Operator(BaseModel):
     value: str
     precedence: int 
     operate: Callable[[float, float], float]
+    arity: int = 2
 
     def __call__(self, lhs: float, rhs: float):
         return self.operate(lhs, rhs)
@@ -42,6 +43,8 @@ class Operator(BaseModel):
 
         return self.precedence >= other.precedence
     
+    def __str__(self):
+        return self.value
 
 class Parenthesis(BaseModel):
     value: str
@@ -81,6 +84,21 @@ class Parenthesis(BaseModel):
             raise TypeError("Greater than or equal comparison (>=) between two different instances is not supported.")
 
         return self.precedence >= other.precedence
+    
+    def __str__(self):
+        return self.value
+
+class Operand(BaseModel):
+    value: str
+
+    def __str__(self):
+        return self.value
+    
+    def is_variable(self) -> bool:
+        return self.value.isalpha()
+    
+    def is_constant(self) -> bool:
+        return self.value.isdigit()
 
 if __name__ == "__main__":
     op1 = Operator(value="+", precedence=1)

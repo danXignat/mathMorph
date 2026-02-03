@@ -5,6 +5,8 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "bidict>=0.23.1",
     "jupyter>=1.1.1",
     "pydantic>=2.12.5",
+    "pyside6>=6.10.2",
 ]
